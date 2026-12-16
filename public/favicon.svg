@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#090a0e"/>
+  <text x="3" y="50" font-family="Georgia, serif" font-size="43" letter-spacing="-3" fill="#f5f4f2">RS</text>
+  <path d="M51 3l2 8 8 2-8 2-2 8-2-8-8-2 8-2z" fill="#b5bdfd"/>
+</svg>
