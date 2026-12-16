@@ -93,7 +93,6 @@ export default function Perseus() {
 
   return (
     <figure className="perseus">
-      <div className="orbit" aria-hidden="true" />
       {!ready && <img className="fallback" src={artwork} alt="Halftone sculpture of Perseus" />}
       <canvas
         ref={canvas}
@@ -128,21 +127,13 @@ export default function Perseus() {
           event.preventDefault();
         }}
       />
-      {ready && (
-        <figcaption>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
-            <path d="M5 16c-2-1-3-2.4-3-4 0-3 4.5-5 10-5s10 2 10 5-4.5 5-10 5H9m3-3-3 3 3 3" />
-          </svg>
-          Drag to rotate
-          {rotated && (
-            <button onClick={() => {
-              canvas.current?.focus({ preventScroll: true });
-              rotate(0, 0);
-            }}>
-              Reset
-            </button>
-          )}
-        </figcaption>
+      {rotated && (
+        <button onClick={() => {
+          canvas.current?.focus({ preventScroll: true });
+          rotate(0, 0);
+        }}>
+          Reset
+        </button>
       )}
     </figure>
   );
