@@ -48,14 +48,6 @@ function LinkedInIcon() {
 
 const projects = [
   {
-    name: "BodyMaps",
-    id: "bodymaps",
-    summary: "I worked on Live Rooms, where researchers review CT scans and annotate them together.",
-    repo: "https://github.com/BodyMaps/BodyMaps-website",
-    site: "https://bodymaps.wse.jhu.edu/",
-    prototype: github + "/BodyMaps-CT-Viewer",
-  },
-  {
     name: "Civic Cycle",
     id: "civic",
     summary: "Searchable summaries and email updates from Fairfax County School Board meetings.",
@@ -67,6 +59,13 @@ const projects = [
     id: "ariadne",
     summary: "A command-line tool for comparing coding agents on tasks from your own repository.",
     repo: github + "/Ariadne",
+  },
+  {
+    name: "BodyMaps",
+    id: "bodymaps",
+    summary: "I worked on Live Rooms, where researchers review CT scans and annotate them together.",
+    repo: "https://github.com/BodyMaps/BodyMaps-website",
+    site: "https://bodymaps.wse.jhu.edu/",
   },
   {
     name: "TJMUN",
@@ -91,9 +90,6 @@ function Work() {
           <p>{project.summary}</p>
           {project.site && (
             <div className="links">
-              {project.prototype && (
-                <a href={project.prototype} target="_blank" rel="noreferrer">CT viewer prototype</a>
-              )}
               <a href={project.repo} target="_blank" rel="noreferrer" aria-label={project.name + " on GitHub"}>
                 GitHub
               </a>
