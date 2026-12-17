@@ -54,6 +54,14 @@
 h1, h3 { line-height: 1.2; letter-spacing: -.055em; }
 h1 { font-size: clamp(1.75rem, 2.7vw, 2.8rem); }
 .school { margin-top: .65rem; font-size: .88rem; color: var(--muted); }
+.bio {
+  margin-top: clamp(1.35rem, 2vw, 2rem);
+  max-width: 35ch;
+  font-size: clamp(1rem, 1.25vw, 1.25rem);
+  line-height: 1.65;
+  letter-spacing: -.03em;
+}
+
 .socials {
   position: absolute;
   bottom: clamp(.5rem, 3svh, 2.5rem);
@@ -129,6 +137,6 @@ article:is(:hover, :focus-within) h3 a { color: var(--color, inherit); }
     align-content: center;
     padding-block: 1rem 5rem;
   }
-  .perseus { width: min(100%, 54svh); }
+  .perseus { width: min(100%, 54svh, max(12rem, 95svh - 18rem)); }
   .intro { width: min(90%, 35ch); justify-self: center; }
 }

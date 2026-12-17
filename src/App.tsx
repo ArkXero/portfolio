@@ -113,9 +113,10 @@ export default function App() {
         <div className="intro">
           <h1 id="intro">Ronit Singh</h1>
           <p className="school">TJHSST '28</p>
+          <p className="bio">I build tools to explore CT scans, follow school board decisions, and compare AI agents.</p>
         </div>
         <nav className="socials" aria-label="Social links">
-          <a href="https://discord.com" target="_blank" rel="noreferrer" aria-label="Discord">
+          <a href="https://discord.com/users/829033341327769701" target="_blank" rel="noreferrer" aria-label="Discord">
             <DiscordIcon />
           </a>
           <a href={github} target="_blank" rel="noreferrer" aria-label="GitHub">
