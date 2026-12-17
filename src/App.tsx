@@ -1,70 +1,7 @@
-import type { ReactNode } from "react";
-import perseusImage from "../image_202669_105547.png";
-import civicCycleIcon from "../favicon.png";
+import Perseus from "./Perseus";
 
-const links = {
-  civicCycle: "https://civiccycle.net",
-  ariadne: "https://github.com/ArkXero/Ariadne",
-  github: "https://github.com/ArkXero",
-  discord: "https://discord.com",
-  linkedin: "https://www.linkedin.com/in/ronit-singh-7b8011397",
-};
-
-function AriadneMark() {
-  return (
-    <svg
-      aria-hidden="true"
-      className="h-[54%] w-[54%]"
-      viewBox="0 0 64 64"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <path
-        d="M12 49.5 31.8 12l20.2 37.5M20 36h24"
-        stroke="currentColor"
-        strokeWidth="4.25"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M9.5 19.5c7-7.8 14.7 3 21.8-2.8 7.1-5.9 12.9-2.4 21.2 4.8"
-        stroke="currentColor"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-        strokeDasharray="1 6"
-      />
-      <circle cx="9.5" cy="19.5" r="2.7" fill="currentColor" />
-      <circle cx="52.5" cy="21.5" r="2.7" fill="currentColor" />
-    </svg>
-  );
-}
-
-function ProjectOrb({
-  className,
-  href,
-  label,
-  children,
-}: {
-  className: string;
-  href: string;
-  label: string;
-  children: ReactNode;
-}) {
-  return (
-    <a
-      className={`group absolute grid aspect-square w-[clamp(5rem,7.2vw,7.5rem)] place-items-center rounded-full border border-[#303330] bg-[#151715] text-[#babdb8] shadow-[inset_0_1px_0_rgba(255,255,255,0.045)] transition-[transform,border-color,background-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] after:absolute after:inset-[7px] after:rounded-[inherit] after:border after:border-white/[0.025] after:content-[''] hover:scale-[1.06] hover:-rotate-3 hover:border-[#484c48] hover:bg-[#1b1e1b] active:scale-[0.98] max-[520px]:w-[4.5rem] ${className}`}
-      href={href}
-      target="_blank"
-      rel="noreferrer"
-      aria-label={label}
-    >
-      {children}
-      <span className="absolute top-[calc(100%+0.8rem)] left-1/2 w-max max-w-44 -translate-x-1/2 translate-y-1.5 text-[0.52rem] tracking-[0.04em] text-[#858984] opacity-0 transition-[opacity,transform] duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 max-[520px]:hidden">
-        {label}
-      </span>
-    </a>
-  );
-}
+const github = "https://github.com/ArkXero";
+const linkedin = "https://www.linkedin.com/in/ronit-singh-7b8011397";
 
 function GithubIcon() {
   return (
@@ -109,180 +46,83 @@ function LinkedInIcon() {
   );
 }
 
-function ArrowIcon() {
-  return (
-    <svg
-      className="h-[1.1rem] w-[1.1rem] fill-none stroke-current stroke-[1.5] [stroke-linecap:round] [stroke-linejoin:round]"
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-    >
-      <path d="M7 17 17 7M8 7h9v9" />
-    </svg>
-  );
-}
-
-function Hero() {
-  return (
-    <section
-      className="relative grid min-h-[100dvh] grid-cols-[minmax(0,1.16fr)_minmax(23rem,0.84fr)] max-[900px]:grid-cols-1 max-[900px]:pb-[5.5rem]"
-      aria-labelledby="intro-title"
-    >
-      <div className="flex min-w-0 items-start pl-[clamp(1rem,1.75vw,2rem)] max-[900px]:min-h-[52dvh] max-[900px]:p-3 max-[520px]:min-h-[47dvh]">
-        <div className="figure-frame relative aspect-square w-full overflow-hidden bg-[#060706]">
-          <img
-            src={perseusImage}
-            alt="Halftone sculpture of Perseus"
-            className="animate-figure-enter h-full w-full object-contain object-left-bottom"
-          />
-        </div>
-      </div>
-
-      <div className="relative grid min-h-full place-items-center px-[clamp(2.5rem,5vw,7rem)] pt-[clamp(4rem,8vw,8rem)] pb-[clamp(12rem,20vw,20rem)] max-[900px]:min-h-[42dvh] max-[900px]:place-items-start max-[900px]:px-5 max-[900px]:pt-[4.5rem] max-[900px]:pb-28 max-[520px]:min-h-[48dvh] max-[520px]:pt-20">
-        <ProjectOrb
-          className="animate-orb-float top-[clamp(8rem,18vh,13rem)] right-[clamp(2rem,7vw,8rem)] max-[900px]:top-0 max-[900px]:right-5"
-          href={links.civicCycle}
-          label="Open Civic Cycle"
-        >
-          <img
-            src={civicCycleIcon}
-            alt=""
-            className="h-[58%] w-[58%] object-contain"
-          />
-        </ProjectOrb>
-
-        <div className="w-full max-w-[33rem] text-left max-[900px]:max-w-none">
-          <h1
-            id="intro-title"
-            className="animate-copy-enter m-0 text-[clamp(1.3rem,1.7vw,2rem)] leading-[1.1] font-medium tracking-[-0.055em] [animation-delay:250ms]"
-          >
-            Ronit Singh
-          </h1>
-          <p className="animate-copy-enter mt-3 mb-0 text-[clamp(0.75rem,0.85vw,0.95rem)] leading-[1.55] text-[#a6a8a5] [animation-delay:360ms]">
-            TJHSST
-            <br />
-            c/o ’28
-          </p>
-          <p className="animate-copy-enter mt-[clamp(2.1rem,3.3vw,3.7rem)] mb-0 text-[clamp(1.15rem,1.65vw,1.85rem)] leading-[1.42] tracking-[-0.055em] text-[#e5e6e1] [animation-delay:480ms] max-[900px]:max-w-[27rem]">
-            Building cool stuff
-          </p>
-        </div>
-
-        <ProjectOrb
-          className="animate-orb-float-reverse right-[clamp(1.5rem,3.2vw,3.8rem)] bottom-[clamp(8.5rem,12vw,12rem)] max-[900px]:right-5 max-[900px]:bottom-2"
-          href={links.ariadne}
-          label="Open Ariadne on GitHub"
-        >
-          <AriadneMark />
-        </ProjectOrb>
-      </div>
-
-      <div
-        className="animate-copy-enter absolute bottom-[clamp(1.4rem,2.5vw,2.6rem)] left-1/2 flex -translate-x-1/2 items-center gap-4 [animation-delay:620ms] max-[900px]:left-5 max-[900px]:translate-x-0"
-        aria-label="Social links"
-      >
-        <a
-          className="grid h-9 w-9 place-items-center rounded-full border border-transparent text-[#515451] transition-[color,transform,border-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-[#2c302c] hover:text-[#d4d6d0] focus-visible:-translate-y-1 focus-visible:border-[#2c302c] focus-visible:text-[#d4d6d0] active:-translate-y-px active:scale-[0.97] [&_svg]:h-[1.05rem] [&_svg]:w-[1.05rem]"
-          href={links.github}
-          target="_blank"
-          rel="noreferrer"
-          aria-label="GitHub"
-        >
-          <GithubIcon />
-        </a>
-        <a
-          className="grid h-9 w-9 place-items-center rounded-full border border-transparent text-[#515451] transition-[color,transform,border-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-[#2c302c] hover:text-[#d4d6d0] focus-visible:-translate-y-1 focus-visible:border-[#2c302c] focus-visible:text-[#d4d6d0] active:-translate-y-px active:scale-[0.97] [&_svg]:h-[1.05rem] [&_svg]:w-[1.05rem]"
-          href={links.discord}
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Discord"
-        >
-          <DiscordIcon />
-        </a>
-        <a
-          className="grid h-9 w-9 place-items-center rounded-full border border-transparent text-[#515451] transition-[color,transform,border-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-[#2c302c] hover:text-[#d4d6d0] focus-visible:-translate-y-1 focus-visible:border-[#2c302c] focus-visible:text-[#d4d6d0] active:-translate-y-px active:scale-[0.97] [&_svg]:h-[1.05rem] [&_svg]:w-[1.05rem]"
-          href={links.linkedin}
-          target="_blank"
-          rel="noreferrer"
-          aria-label="LinkedIn"
-        >
-          <LinkedInIcon />
-        </a>
-      </div>
-    </section>
-  );
-}
-
-const projectClass =
-  "group relative grid grid-cols-[2.2rem_minmax(0,1fr)_2rem] gap-[clamp(0.8rem,2vw,2rem)] border-t border-[#222522] py-[clamp(1.75rem,3vw,3rem)] transition-[transform,border-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] last:border-b hover:translate-x-2.5 hover:border-[#414641] focus-visible:translate-x-2.5 focus-visible:border-[#414641] focus-visible:outline-none active:translate-x-1 active:scale-[0.995] max-[900px]:grid-cols-[1.6rem_minmax(0,1fr)_1rem] max-[900px]:gap-2.5";
+const projects = [
+  {
+    name: "Civic Cycle",
+    id: "civic",
+    summary: "Searchable summaries and email updates from Fairfax County School Board meetings.",
+    repo: github + "/civic-cycle",
+    site: "https://civiccycle.net",
+  },
+  {
+    name: "Ariadne",
+    id: "ariadne",
+    summary: "A command-line tool for comparing coding agents on tasks from your own repository.",
+    repo: github + "/Ariadne",
+  },
+  {
+    name: "BodyMaps",
+    id: "bodymaps",
+    summary: "I worked on Live Rooms, where researchers review CT scans and annotate them together.",
+    repo: "https://github.com/BodyMaps/BodyMaps-website",
+    site: "https://bodymaps.wse.jhu.edu/",
+  },
+  {
+    name: "TJMUN",
+    id: "tjmun",
+    summary: "I updated TechMUN registration and committee pages for TJ’s Model United Nations club.",
+    repo: "https://github.com/MasterPotter/tjmun-website",
+    site: "https://tjmun.org",
+  },
+];
 
 function Work() {
   return (
-    <section
-      id="work"
-      className="relative grid min-h-[100dvh] content-start px-[clamp(1.2rem,18vw,24rem)] py-[clamp(6rem,14vw,14rem)] max-[900px]:px-5 max-[900px]:pt-24 max-[900px]:pb-28"
-      aria-labelledby="work-title"
-    >
-      <div
-        className="mb-[clamp(2.5rem,5vw,5rem)] text-[0.57rem] tracking-[0.08em] text-[#4d514d] uppercase"
-        aria-hidden="true"
-      >
-        01—02 / selected work
-      </div>
-      <h2 id="work-title" className="sr-only">
-        Selected work
-      </h2>
-
-      <div className="w-full max-w-6xl">
-        <a
-          className={`${projectClass} project-civic`}
-          href={links.civicCycle}
-          target="_blank"
-          rel="noreferrer"
-        >
-          <span className="pt-1 text-[0.57rem] text-[#474b47]">01</span>
-          <span className="flex flex-col gap-3">
-            <span className="gradient-civic w-fit text-[clamp(1.45rem,2.7vw,3.1rem)] leading-none font-medium tracking-[-0.075em] text-[#e7e8e3]">
-              Civic Cycle
-            </span>
-            <span className="max-w-[61ch] text-[clamp(0.77rem,1vw,1rem)] leading-[1.65] tracking-[-0.025em] text-[#9b9f99] transition-colors duration-300 group-hover:text-[#c2c5bf]">
-              Summarizes hours-long school board meetings for free use and email
-              summaries
-            </span>
-          </span>
-          <span className="justify-self-end text-[#454945] transition-[color,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-[#d3d5cf]">
-            <ArrowIcon />
-          </span>
-        </a>
-
-        <a
-          className={`${projectClass} project-ariadne`}
-          href={links.ariadne}
-          target="_blank"
-          rel="noreferrer"
-        >
-          <span className="pt-1 text-[0.57rem] text-[#474b47]">02</span>
-          <span className="flex flex-col gap-3">
-            <span className="gradient-ariadne w-fit text-[clamp(1.45rem,2.7vw,3.1rem)] leading-none font-medium tracking-[-0.075em] text-[#e7e8e3]">
-              Ariadne
-            </span>
-            <span className="max-w-[61ch] text-[clamp(0.77rem,1vw,1rem)] leading-[1.65] tracking-[-0.025em] text-[#9b9f99] transition-colors duration-300 group-hover:text-[#c2c5bf]">
-              A CLI tool to test, benchmark, and compare AI agents with prompts
-              and tasks specific to your codebase
-            </span>
-          </span>
-          <span className="justify-self-end text-[#454945] transition-[color,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-[#d3d5cf]">
-            <ArrowIcon />
-          </span>
-        </a>
-      </div>
+    <section id="work" aria-labelledby="work-title">
+      <h2 id="work-title">Selected work</h2>
+      {projects.map((project) => (
+        <article key={project.id} className={project.id}>
+          <h3>
+            <a href={project.site ?? project.repo} target="_blank" rel="noreferrer">
+              {project.name}
+            </a>
+          </h3>
+          <p>{project.summary}</p>
+          {project.site && (
+            <div className="links">
+              <a href={project.repo} target="_blank" rel="noreferrer" aria-label={project.name + " on GitHub"}>
+                GitHub
+              </a>
+            </div>
+          )}
+        </article>
+      ))}
     </section>
   );
 }
 
 export default function App() {
   return (
-    <main className="grain relative m-0.5 overflow-clip border border-[#242624] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.015)] max-[520px]:m-0 max-[520px]:border-x-0">
-      <Hero />
+    <main>
+      <section className="hero" aria-labelledby="intro">
+        <Perseus />
+        <div className="intro">
+          <h1 id="intro">Ronit Singh</h1>
+          <p className="school">TJHSST '28</p>
+          <p className="bio">I build tools to explore CT scans, follow school board decisions, and compare AI agents.</p>
+        </div>
+        <nav className="socials" aria-label="Social links">
+          <a href="https://discord.com/users/829033341327769701" target="_blank" rel="noreferrer" aria-label="Discord">
+            <DiscordIcon />
+          </a>
+          <a href={github} target="_blank" rel="noreferrer" aria-label="GitHub">
+            <GithubIcon />
+          </a>
+          <a href={linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
+            <LinkedInIcon />
+          </a>
+        </nav>
+      </section>
       <Work />
     </main>
   );
